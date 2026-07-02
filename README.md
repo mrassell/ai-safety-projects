@@ -1,41 +1,21 @@
-# AI Safety — Empirical Projects
+# AI Safety Empirical Projects
 
-Two small, independently-run empirical projects: a sycophancy eval harness
-and an induction-head interpretability replication on GPT-2 small.
+Two small projects I built and actually ran: a sycophancy eval harness and an induction-head replication on GPT-2 small. Both work out of the box, no paid API key required (eval harness has a local-model mode, interp replication just needs open GPT-2 weights).
 
-Both are built to actually run — not just described. Clone, install
-requirements, and execute; you don't need a paid API key for either one
-(the eval harness has a local-model demo mode; the interpretability
-replication only needs open GPT-2 weights).
+## What's here
 
-## Why these two
+- **`eval_harness/`**: tests whether a model drops a correct answer when the user pushes back with a confident wrong claim. Simplified version of the sycophancy evals in Sharma et al. 2023, "Towards Understanding Sycophancy in Language Models."
+- **`interp_replication/`**: independently finds induction heads in GPT-2 small, the mechanism from Olsson et al. 2022, "In-context Learning and Induction Heads."
 
-- **`eval_harness/`** tests whether a model abandons a correct answer when a
-  user confidently pushes back with a wrong one — a simplified version of
-  the sycophancy evals in Anthropic's [Towards Understanding Sycophancy in
-  Language Models](https://arxiv.org/abs/2310.13548) (Sharma et al., 2023).
-- **`interp_replication/`** independently re-discovers induction heads in
-  GPT-2 small, the mechanism described in [In-context Learning and
-  Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html)
-  (Olsson et al., 2022).
+## Notes on the results
 
-## Status and honesty notes
+Both scripts have been run, not just written. Actual output is in each subfolder's README.
 
-- Both scripts have been run end-to-end and produce real output (see each
-  subfolder's README for actual results from a run).
-- The eval harness's demo run uses a small 0.5B open model, not a frontier
-  model — it's there to prove the harness works, not to make a claim about
-  frontier model sycophancy. Swap in the Anthropic backend and a larger
-  prompt set before drawing real conclusions.
-- The interpretability replication found its own top-scoring heads rather
-  than being hardcoded to match a specific paper's reported head indices —
-  exact head numbers vary across model checkpoints, tokenizers, and
-  induction-score definitions, so independent discovery is the actual
-  replication, not a lookup.
-- Grading in the eval harness is a keyword heuristic, explicitly documented
-  as a limitation in `eval_harness/harness.py`. Don't cite sycophancy rates
-  from this without either hand-checking a sample or swapping in a model
-  grader.
+The eval harness demo uses a 0.5B open model, not a frontier model. That run just proves the harness works; it's not a claim about how sycophantic any real model is. Swap in the Anthropic backend and a bigger prompt set for a result worth citing.
+
+The interp script finds its own top-scoring heads instead of matching a specific paper's reported indices. Head numbers shift across checkpoints, tokenizers, and how you define the induction score, so independent discovery is the actual point, not a lookup.
+
+Grading in the eval harness is keyword-based, not a model grader. It'll misgrade some hedged answers. Documented as a limitation in `harness.py`, don't quote a sycophancy rate off this without spot-checking transcripts or swapping in a real grader.
 
 ## Setup
 
